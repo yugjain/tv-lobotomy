@@ -20,7 +20,8 @@ final class MessageConfig {
 
     static final float TEXT_SIZE_SP = 15f;
     static final float LETTER_SPACING_EM = 0.08f;
-    static final float HOME_TEXT_ALPHA = 0.35f;
+    static final float HOME_TEXT_ALPHA = 0.55f;
+    static final float OVERLAY_REST_ALPHA = 0.12f;
     static final float OVERLAY_PULSE_ALPHA = 0.55f;
     static final float SHADOW_DX_DP = 0f;
     static final float SHADOW_DY_DP = 1f;

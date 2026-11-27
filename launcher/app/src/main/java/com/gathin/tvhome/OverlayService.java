@@ -76,7 +76,7 @@ public class OverlayService extends Service {
         public void run() {
             if (textView == null) return;
             textView.animate()
-                    .alpha(0f)
+                    .alpha(MessageConfig.OVERLAY_REST_ALPHA)
                     .translationY(0f)
                     .setDuration(MessageConfig.PULSE_FADE_OUT_MS)
                     .setInterpolator(new AccelerateDecelerateInterpolator())
@@ -98,7 +98,7 @@ public class OverlayService extends Service {
             textView.setText(MessageConfig.messageForToday());
             handler.removeCallbacks(fadeOut);
             textView.animate().cancel();
-            textView.setAlpha(0f);
+            textView.setAlpha(MessageConfig.OVERLAY_REST_ALPHA);
             textView.setTranslationY(0f);
             textView.animate()
                     .alpha(MessageConfig.OVERLAY_PULSE_ALPHA)
@@ -126,12 +126,12 @@ public class OverlayService extends Service {
         context.stopService(new Intent(context, OverlayService.class));
     }
 
-    /** Tracks whether the launcher is in the foreground so the overlay stays hidden on Home. */
+    /** Tracks whether the launcher is in the foreground so the overlay hides on Home and rests over apps. */
     static void setHomeVisible(boolean visible) {
         homeVisible = visible;
         OverlayService instance = activeInstance;
-        if (visible && instance != null) {
-            instance.handler.post(instance::hideImmediately);
+        if (instance != null) {
+            instance.handler.post(visible ? instance::hideImmediately : instance::showResting);
         }
     }
 
@@ -140,6 +140,16 @@ public class OverlayService extends Service {
         if (textView != null) {
             textView.animate().cancel();
             textView.setAlpha(0f);
+            textView.setTranslationY(0f);
+        }
+    }
+
+    private void showResting() {
+        handler.removeCallbacks(fadeOut);
+        if (textView != null) {
+            textView.animate().cancel();
+            textView.setText(MessageConfig.messageForToday());
+            textView.setAlpha(MessageConfig.OVERLAY_REST_ALPHA);
             textView.setTranslationY(0f);
         }
     }
@@ -174,7 +184,7 @@ public class OverlayService extends Service {
         shadowPadPx = MessageView.dp(this, MessageConfig.SHADOW_RADIUS_DP);
 
         TextView overlay = MessageView.create(this);
-        overlay.setAlpha(0f);
+        overlay.setAlpha(homeVisible ? 0f : MessageConfig.OVERLAY_REST_ALPHA);
 
         FrameLayout wrapper = new FrameLayout(this);
         wrapper.setClipChildren(false);
