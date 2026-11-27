@@ -20,16 +20,24 @@ final class MessageConfig {
 
     static final float TEXT_SIZE_SP = 15f;
     static final float LETTER_SPACING_EM = 0.08f;
-    static final float TEXT_ALPHA = 0.5f;
+    static final float HOME_TEXT_ALPHA = 0.35f;
+    static final float OVERLAY_PULSE_ALPHA = 0.55f;
     static final float SHADOW_DX_DP = 0f;
     static final float SHADOW_DY_DP = 1f;
     static final float SHADOW_RADIUS_DP = 4f;
     static final float SHADOW_ALPHA = 0.5f;
 
-    /** Bottom margin as a fraction of the screen height. About one 15sp line lower than the old 4%. */
-    static final float BOTTOM_MARGIN_FRACTION = 0.012f;
+    /** Bottom margin as a fraction of the screen height (~2.7 mm on a 55-inch 16:9 TV). */
+    static final float BOTTOM_MARGIN_FRACTION = 0.004f;
     /** Only used if MESSAGE_POSITION is BOTTOM_RIGHT. */
     static final float SIDE_MARGIN_DP = 72f;
+
+    /** Periodic reminder pulse over other apps. */
+    static final long PULSE_INTERVAL_MS = 10 * 60 * 1000L;
+    static final long PULSE_FADE_IN_MS = 800L;
+    static final long PULSE_HOLD_MS = 5000L;
+    static final long PULSE_FADE_OUT_MS = 1200L;
+    static final float PULSE_RISE_DP = 6f;
 
     /** The overlay gets a slow, almost invisible drift so it never sits on exact pixels. */
     static final long OVERLAY_SHIFT_INTERVAL_MS = 5 * 60 * 1000L;

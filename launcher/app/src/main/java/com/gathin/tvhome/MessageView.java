@@ -15,7 +15,8 @@ final class MessageView {
         view.setTextSize(MessageConfig.TEXT_SIZE_SP);
         view.setTypeface(context.getResources().getFont(R.font.outfit_regular));
         view.setLetterSpacing(MessageConfig.LETTER_SPACING_EM);
-        view.setTextColor(textColor());
+        view.setTextColor(Color.WHITE);
+        view.setAlpha(MessageConfig.HOME_TEXT_ALPHA);
         view.setGravity(Gravity.CENTER);
         view.setIncludeFontPadding(false);
         view.setSingleLine(true);
@@ -41,10 +42,6 @@ final class MessageView {
         return dp(context, MessageConfig.SIDE_MARGIN_DP);
     }
 
-    static int textColor() {
-        return Color.argb(alpha(MessageConfig.TEXT_ALPHA), 255, 255, 255);
-    }
-
     static int shadowColor() {
         return Color.argb(alpha(MessageConfig.SHADOW_ALPHA), 0, 0, 0);
     }
@@ -53,7 +50,7 @@ final class MessageView {
         return Math.max(0, Math.min(255, Math.round(255f * value)));
     }
 
-    private static int dp(Context context, float value) {
+    static int dp(Context context, float value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);
     }
 

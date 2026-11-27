@@ -342,6 +342,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
 
             addMessageView();
         }
+        OverlayService.setHomeVisible(true);
         syncMessage();
         greeting = findViewById(R.id.greeting);
         greetingColor = greeting.getCurrentTextColor();
@@ -662,6 +663,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             sky.update();
             handler.postDelayed(minuteTick, MINUTE_MS);
         }
+        OverlayService.setHomeVisible(true);
         syncMessage();
         if (festive && diya != null) {
             diya.start();
@@ -746,6 +748,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     @Override
     protected void onPause() {
         super.onPause();
+        OverlayService.setHomeVisible(false);
         stopAmbientAnimation();
         heroName.animate().cancel();
         ambient.animate().cancel();
@@ -835,13 +838,14 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         });
     }
 
-    /** The service draws over every app including this one, so the launcher's copy must be hidden. */
+    /** Keeps the overlay service alive when permitted while showing the steady Home copy here. */
     private void syncMessage() {
         boolean allowed = Settings.canDrawOverlays(this);
-        boolean serviceStarted = allowed && OverlayService.start(this);
-        if (!allowed) OverlayService.stop(this);
+        if (allowed) OverlayService.start(this);
+        else OverlayService.stop(this);
         if (messageView != null) {
-            messageView.setVisibility(serviceStarted ? View.GONE : View.VISIBLE);
+            messageView.setText(MessageConfig.messageForToday());
+            messageView.setVisibility(View.VISIBLE);
         }
     }
 
