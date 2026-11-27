@@ -40,12 +40,13 @@ jobs:
           packages: platforms;android-34 build-tools;34.0.0
       - uses: gradle/actions/setup-gradle@v4
       - name: Restore debug keystore
-        if: ${{ secrets.ANDROID_DEBUG_KEYSTORE != '' }}
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
         run: |
-          mkdir -p ~/.android
-          printf '%s' "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+          if [ -n "$KEYSTORE_B64" ]; then
+            mkdir -p ~/.android
+            printf '%s' "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+          fi
       - name: Unit tests, lint and release build
         working-directory: launcher
         run: |
