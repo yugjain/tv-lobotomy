@@ -2,6 +2,8 @@ package com.gathin.tvhome;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.TextView;
@@ -13,7 +15,7 @@ final class MessageView {
         TextView view = new TextView(context);
         view.setText(MessageConfig.messageForToday());
         view.setTextSize(MessageConfig.TEXT_SIZE_SP);
-        view.setTypeface(context.getResources().getFont(R.font.outfit_regular));
+        view.setTypeface(regularTypeface(context));
         view.setLetterSpacing(MessageConfig.LETTER_SPACING_EM);
         view.setTextColor(Color.WHITE);
         view.setAlpha(MessageConfig.HOME_TEXT_ALPHA);
@@ -32,6 +34,25 @@ final class MessageView {
         view.setLongClickable(false);
         view.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return view;
+    }
+
+    /** Creates the translucent dark rounded pill shown behind the overlay text during a pulse. */
+    static GradientDrawable createPulsePill(Context context) {
+        GradientDrawable pill = new GradientDrawable();
+        pill.setShape(GradientDrawable.RECTANGLE);
+        pill.setColor(MessageConfig.PILL_COLOR);
+        pill.setCornerRadius(dp(context, MessageConfig.PILL_RADIUS_DP));
+        pill.mutate();
+        pill.setAlpha(0);
+        return pill;
+    }
+
+    static Typeface regularTypeface(Context context) {
+        return context.getResources().getFont(R.font.outfit_regular);
+    }
+
+    static Typeface mediumTypeface(Context context) {
+        return context.getResources().getFont(R.font.outfit_medium);
     }
 
     static int bottomMarginPx(int heightPx) {

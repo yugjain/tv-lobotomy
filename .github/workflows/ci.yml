@@ -44,8 +44,10 @@ jobs:
           KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
-            mkdir -p ~/.android
-            printf '%s' "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+            mkdir -p "${{ runner.temp }}"
+            ks="${{ runner.temp }}/debug.keystore"
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$ks"
+            echo "ANDROID_DEBUG_KEYSTORE_PATH=$ks" >> "$GITHUB_ENV"
           fi
       - name: Unit tests, lint and release build
         working-directory: launcher

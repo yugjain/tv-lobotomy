@@ -41,17 +41,4 @@
             android:fontFamily="@font/outfit_medium"
             android:letterSpacing="-0.02" />
     </LinearLayout>
-
-    <!-- Dummy views so Holder references never NPE -->
-    <ImageView
-        android:id="@+id/banner"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/name"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone" />
 </FrameLayout>
