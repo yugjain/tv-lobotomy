@@ -42,7 +42,7 @@ final class MessageConfig {
     /** Periodic reminder pulse over other apps. */
     static final long PULSE_INTERVAL_MS = 10 * 60 * 1000L;
     static final long PULSE_FADE_IN_MS = 650L;
-    static final long PULSE_HOLD_MS = 5000L;
+    static final long PULSE_HOLD_MS = 11000L;
     static final long PULSE_FADE_OUT_MS = 1200L;
     static final float PULSE_RISE_DP = 12f;
     static final float PULSE_SCALE = 1.06f;

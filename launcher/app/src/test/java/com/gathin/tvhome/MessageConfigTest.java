@@ -28,9 +28,9 @@ public class MessageConfigTest {
     }
 
     @Test
-    public void pulseTimingMatchesTenMinuteReminderWithFiveSecondHold() {
+    public void pulseTimingMatchesTenMinuteReminderWithElevenSecondHold() {
         assertEquals(600_000L, MessageConfig.PULSE_INTERVAL_MS);
-        assertEquals(5_000L, MessageConfig.PULSE_HOLD_MS);
+        assertEquals(11_000L, MessageConfig.PULSE_HOLD_MS);
         assertTrue(MessageConfig.PULSE_FADE_IN_MS > 0L);
         assertTrue(MessageConfig.PULSE_FADE_OUT_MS > 0L);
     }
